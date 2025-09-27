@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Red Velvet — Syndicate Operated, Vultures Company</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>🎴 The Red Velvet</h1>
+      <div class="byline">Syndicate Operated, Vultures Company</div>
+    </div>
+    <nav class="topnav">
+      <button class="navbtn active" data-tab="lobby">Lobby</button>
+      <button class="navbtn" data-tab="games">Games</button>
+      <button class="navbtn" data-tab="observer">Observer Board</button>
+      <button class="navbtn" data-tab="admin">Admin & Ledger</button>
+      <button class="navbtn" data-tab="help">Help</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="lobby" class="tab show">
+      <h2>🎰 Active Games Lobby</h2>
+      <p class="note">Create or join a table. This demo syncs across tabs in the same browser (local). For public hosting, swap in a realtime backend later.</p>
+      <div class="row">
+        <div class="panel">
+          <h3>Create a Table</h3>
+          <label>Game
+            <select id="createGame">
+              <option>Roulette</option>
+              <option>Blackjack</option>
+              <option>Baccarat</option>
+              <option>Dice Duel</option>
+              <option>High–Low</option>
+              <option>Slots</option>
+              <option>Video Poker</option>
+              <option>Keno</option>
+              <option>War</option>
+              <option>Wheel of Fate</option>
+              <option>Fight Bets</option>
+            </select>
+          </label>
+          <label>Table Name <input id="createName" placeholder="e.g., Velvet-01"></label>
+          <label>Max Players <input id="createMax" type="number" min="1" max="10" value="4"></label>
+          <button id="createTable">Create Table</button>
+        </div>
+        <div class="panel">
+          <h3>Join a Table</h3>
+          <label>Your Name <input id="joinPlayer" placeholder="Operator name"></label>
+          <label>Table ID <input id="joinId" placeholder="Paste table ID"></label>
+          <button id="joinTable">Join</button>
+        </div>
+      </div>
+      <h3>Open Tables</h3>
+      <div id="tables" class="tablelist"></div>
+    </section>
+
+    <section id="games" class="tab">
+      <h2>🎮 Game Hall</h2>
+      <div class="grid">
+        <button class="tile" data-game="Roulette">Roulette</button>
+        <button class="tile" data-game="Blackjack">Blackjack</button>
+        <button class="tile" data-game="Baccarat">Baccarat</button>
+        <button class="tile" data-game="Dice Duel">Dice Duel</button>
+        <button class="tile" data-game="High–Low">High–Low</button>
+        <button class="tile" data-game="Slots">Slots</button>
+        <button class="tile" data-game="Video Poker">Video Poker</button>
+        <button class="tile" data-game="Keno">Keno</button>
+        <button class="tile" data-game="War">War</button>
+        <button class="tile" data-game="Wheel of Fate">Wheel of Fate</button>
+        <button class="tile" data-game="Fight Bets">Fight Bets</button>
+      </div>
+      <p class="note">Open a quick local table for pass-and-play, or create a synced table in the Lobby.</p>
+      <div id="quickMount"></div>
+    </section>
+
+    <section id="observer" class="tab">
+      <h2>👁️ Observer Board</h2>
+      <p class="note">Live view of all open tables (local sync). Click a table to spectate.</p>
+      <div id="observerList" class="tablelist"></div>
+    </section>
+
+    <section id="admin" class="tab">
+      <h2>🛠️ Admin & Ledger</h2>
+      <div class="row">
+        <div class="panel">
+          <h3>House Settings</h3>
+          <label>House Cut (%) <input id="houseCut" type="number" min="0" max="25" value="10"></label>
+          <label>Floor Max Bet (Red Velvet) <input id="limitFloor" type="number" value="1000"></label>
+          <label>Card Loft Max Bet (Ebon Club) <input id="limitLoft" type="number" value="3000"></label>
+          <label>Fight Arena Max Bet <input id="limitArena" type="number" value="2000"></label>
+          <label>VIP Den Max Bet <input id="limitDen" type="number" value="4000"></label>
+          <button id="saveHouse">Save Settings</button>
+        </div>
+        <div class="panel">
+          <h3>Ledger Controls</h3>
+          <div class="row">
+            <button id="exportLedger">Download Ledger (.txt)</button>
+            <button id="clearLedger">Clear Ledger</button>
+          </div>
+          <textarea id="ledgerEdit" class="ledgeredit" placeholder="Manual ledger edit…"></textarea>
+          <button id="appendLedger">Append To Ledger</button>
+        </div>
+      </div>
+      <h3>📜 Ledger</h3>
+      <pre id="ledgerOut" class="ledger"></pre>
+    </section>
+
+    <section id="help" class="tab">
+      <h2>📖 Help</h2>
+      <ul>
+        <li>Brandline: <b>Syndicate Operated, Vultures Company</b></li>
+        <li>Currency: <b>Caps</b></li>
+        <li>House: configurable cut & limits in Admin</li>
+        <li>Observer: lists active tables</li>
+        <li>Ledger: automatic logs + manual admin edits</li>
+      </ul>
+      <p>This is a static multiplayer-ready demo. For real-time multiplayer across devices, plug in a backend (Firebase/Supabase/WebSocket) by replacing the localStorage adapters in the code.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© The Red Velvet — Syndicate Operated, Vultures Company • No real money.</p>
+  </footer>
+
+  <script src="games.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

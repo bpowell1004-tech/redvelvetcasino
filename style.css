@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d12;color:#e7e7f9;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif}
+header{display:flex;align-items:flex-end;justify-content:space-between;padding:16px;border-bottom:1px solid #23233a;background:linear-gradient(180deg,#181826,#0d0d12)}
+.brand h1{margin:0;font-weight:800;letter-spacing:.3px}
+.byline{color:#b4b4cc;font-size:.95rem;margin-top:2px}
+.topnav{display:flex;gap:8px}
+.navbtn{background:#202035;border:1px solid #2b2b44;color:#cfd0ff;border-radius:8px;padding:8px 12px;cursor:pointer}
+.navbtn.active{background:#2b2b44;color:#fff}
+main{padding:14px}
+.tab{display:none}
+.tab.show{display:block}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.panel{background:#151523;border:1px solid #2b2b41;border-radius:12px;padding:12px;min-width:280px;flex:1}
+.note{color:#a6a6bf}
+label{display:block;margin:6px 0;color:#d6d6ff}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #2a2a3f;background:#0f0f17;color:#eef}
+button{padding:10px 12px;border-radius:8px;border:1px solid #30304a;background:#25253a;color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tile{background:#17172a;border:1px solid #2a2a44;border-radius:12px;padding:18px;font-weight:700}
+.tablelist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.tablecard{background:#131321;border:1px solid #24243a;border-radius:12px;padding:12px}
+.tablecard .meta{color:#bdbde0;font-size:.9rem}
+.ledger{background:#0f0f17;border:1px solid #26263a;border-radius:10px;padding:12px;height:260px;overflow:auto}
+.ledgeredit{background:#0f0f17;border:1px solid #26263a;border-radius:10px;padding:12px;height:140px}
+footer{padding:18px;border-top:1px solid #23233a;color:#a3a3be;text-align:center}
+.gamebox{background:#141420;border:1px solid #24243a;border-radius:12px;padding:12px;margin-top:12px}
+.gamebox h3{margin-top:0}
+.out{margin-top:8px;background:#0f0f17;border:1px dashed #2a2a44;border-radius:10px;padding:10px;min-height:46px;white-space:pre-wrap}
+.cards{display:flex;gap:8px;flex-wrap:wrap}
+.card{width:54px;height:78px;border-radius:8px;border:1px solid #333347;background:#0c0c14;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.card.red{color:#ff8393}
+.card.black{color:#d7d7ff}
